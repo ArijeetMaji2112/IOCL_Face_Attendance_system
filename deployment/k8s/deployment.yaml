@@ -1,0 +1,71 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: face-attendance-backend
+  labels:
+    app: face-attendance
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: face-attendance
+  template:
+    metadata:
+      labels:
+        app: face-attendance
+    spec:
+      containers:
+      - name: backend
+        image: gcr.io/iocl-attendance-system/backend:latest
+        ports:
+        - containerPort: 8000
+        env:
+        - name: FIREBASE_CREDENTIALS_PATH
+          value: "/app/secrets/serviceAccountKey.json"
+        volumeMounts:
+        - name: firebase-secret
+          mountPath: "/app/secrets"
+          readOnly: true
+        resources:
+          requests:
+            cpu: "500m"
+            memory: "512Mi"
+          limits:
+            cpu: "1000m"
+            memory: "1Gi"
+      volumes:
+      - name: firebase-secret
+        secret:
+          secretName: firebase-sa-key
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: face-attendance-service
+spec:
+  selector:
+    app: face-attendance
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8000
+  type: LoadBalancer
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: face-attendance-hpa
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: face-attendance-backend
+  minReplicas: 3
+  maxReplicas: 10
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 70

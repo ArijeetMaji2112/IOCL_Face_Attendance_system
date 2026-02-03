@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IOCL Face Attendance - Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="bg-gray-50 font-sans antialiased text-slate-700">
+    <div class="flex h-screen overflow-hidden">
+
+        <!-- Sidebar Navigation (Standard) -->
+        <aside class="w-64 bg-slate-900 text-white flex flex-col shadow-2xl z-20 shrink-0">
+            <!-- Brand -->
+            <div class="h-16 flex items-center px-6 border-b border-white/10 bg-slate-950">
+                <div
+                    class="w-8 h-8 rounded-lg bg-iocl-orange flex items-center justify-center mr-3 text-white shadow-lg">
+                    <i class="fas fa-building text-base"></i>
+                </div>
+                <span class="text-lg font-bold tracking-wide text-gray-100">IOCL Admin</span>
+            </div>
+
+            <!-- Nav Links -->
+            <nav class="flex-1 overflow-y-auto py-6 px-4 space-y-2">
+                <a href="#"
+                    class="flex items-center gap-4 px-4 py-3 bg-iocl-blue/20 text-blue-300 rounded-xl text-base font-medium border-l-4 border-iocl-blue transition-all shadow-md">
+                    <i class="fas fa-chart-pie w-5 text-lg"></i> Dashboard
+                </a>
+                <a href="register.html"
+                    class="flex items-center gap-4 px-4 py-3 text-slate-400 hover:text-white hover:bg-white/5 rounded-xl text-base font-medium transition-colors">
+                    <i class="fas fa-user-plus w-5 text-lg"></i> Registration
+                </a>
+                <a href="capture.html"
+                    class="flex items-center gap-4 px-4 py-3 text-slate-400 hover:text-white hover:bg-white/5 rounded-xl text-base font-medium transition-colors">
+                    <i class="fas fa-camera w-5 text-lg"></i> Face Training
+                </a>
+                <div class="pt-6 mt-6 border-t border-white/10">
+                    <p class="px-4 text-xs font-bold text-slate-500 uppercase tracking-widest mb-3">System</p>
+                    <a href="#"
+                        class="flex items-center gap-4 px-4 py-3 text-slate-400 hover:text-white hover:bg-white/5 rounded-xl text-base font-medium transition-colors">
+                        <i class="fas fa-cog w-5 text-lg"></i> Settings
+                    </a>
+                </div>
+            </nav>
+
+            <!-- User Profile (Bottom Sidebar) -->
+            <div class="p-8 border-t border-white/10 bg-slate-950">
+                <div class="flex items-center gap-5">
+                    <div
+                        class="w-14 h-14 rounded-full bg-gradient-to-tr from-blue-500 to-purple-500 flex items-center justify-center text-white font-bold text-xl shadow-md border-2 border-slate-800">
+                        AD
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-lg font-semibold text-white truncate" id="userEmail">Admin User</p>
+                        <p class="text-base text-slate-400 truncate">Administrator</p>
+                    </div>
+                    <button id="logoutBtn"
+                        class="w-12 h-12 flex items-center justify-center text-slate-400 hover:text-red-400 hover:bg-white/5 rounded-full transition-all"
+                        title="Logout">
+                        <i class="fas fa-sign-out-alt text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Wrapper -->
+        <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+
+            <!-- Top Header (Standard) -->
+            <header
+                class="h-16 bg-iocl-orange border-b border-orange-600/20 flex items-center justify-between px-6 lg:px-8 z-10 shadow-sm transition-colors duration-300">
+                <!-- Breadcrumbs / Title -->
+                <div>
+                    <h1 class="text-2xl font-bold text-iocl-blue tracking-tight">Dashboard Overview</h1>
+                    <p class="text-xs text-blue-900/70 mt-0.5 font-medium">Real-time attendance monitoring</p>
+                </div>
+
+                <!-- Search & Actions -->
+                <div class="flex items-center gap-8">
+                    <div class="relative w-[450px] hidden lg:block">
+                        <i class="fas fa-search absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
+                        <input type="text" id="userSearch" placeholder="Search personnel by name or ID..."
+                            class="w-full pl-14 pr-5 h-12 bg-white text-slate-800 border-none rounded-xl text-base focus:outline-none focus:ring-2 focus:ring-blue-300 transition-all shadow-md placeholder-slate-400">
+                    </div>
+                    <div class="h-8 w-px bg-white/20 mx-2"></div>
+                    <button class="p-3 text-white hover:bg-white/10 rounded-full transition-colors relative">
+                        <i class="far fa-bell text-xl"></i>
+                        <span
+                            class="absolute top-2 right-2.5 w-3 h-3 bg-red-500 rounded-full border-2 border-iocl-orange shadow-sm"></span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Scrollable Content Area -->
+            <main class="flex-1 overflow-y-auto p-10 lg:p-12 custom-scrollbar bg-gray-50/50">
+
+                <!-- Quick Stats Grid (Standard) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <!-- Stat Card 1 -->
+                    <div
+                        class="bg-white p-6 rounded-2xl border border-blue-200 shadow-lg shadow-iocl-blue/5 hover:shadow-xl hover:shadow-iocl-blue/10 hover:border-iocl-blue/30 transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <p
+                                    class="text-xs font-bold text-slate-500 uppercase tracking-widest group-hover:text-iocl-blue transition-colors">
+                                    Total Staff</p>
+                                <h3 class="text-3xl font-extrabold text-slate-800 mt-2" id="totalUsers">--</h3>
+                            </div>
+                            <div
+                                class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-iocl-blue shadow-sm border border-blue-100">
+                                <i class="fas fa-users text-xl"></i>
+                            </div>
+                        </div>
+                        <div
+                            class="flex items-center text-sm text-green-600 font-bold bg-green-50 px-3 py-1 rounded-lg w-fit border border-green-100 shadow-sm">
+                            <i class="fas fa-arrow-up mr-2"></i> 12% increase
+                        </div>
+                    </div>
+
+                    <!-- Stat Card 2 -->
+                    <div
+                        class="bg-white p-6 rounded-2xl border border-blue-200 shadow-lg shadow-iocl-blue/5 hover:shadow-xl hover:shadow-iocl-blue/10 hover:border-iocl-blue/30 transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <p
+                                    class="text-xs font-bold text-slate-500 uppercase tracking-widest group-hover:text-iocl-blue transition-colors">
+                                    Present Today
+                                </p>
+                                <h3 class="text-3xl font-extrabold text-slate-800 mt-2" id="presentToday">--</h3>
+                            </div>
+                            <div
+                                class="w-12 h-12 bg-green-50 rounded-xl flex items-center justify-center text-green-600 shadow-sm border border-green-100">
+                                <i class="fas fa-check-circle text-xl"></i>
+                            </div>
+                        </div>
+                        <div
+                            class="flex items-center text-sm text-slate-500 font-medium bg-slate-50 px-3 py-1 rounded-lg w-fit border border-slate-100 shadow-sm">
+                            Derived from logs
+                        </div>
+                    </div>
+
+                    <!-- Stat Card 3 -->
+                    <div
+                        class="bg-white p-6 rounded-2xl border border-blue-200 shadow-lg shadow-iocl-blue/5 hover:shadow-xl hover:shadow-iocl-blue/10 hover:border-iocl-blue/30 transition-all duration-300 group">
+                        <div class="flex justify-between items-start mb-2">
+                            <div>
+                                <p
+                                    class="text-xs font-bold text-slate-500 uppercase tracking-widest group-hover:text-iocl-blue transition-colors">
+                                    Pending</p>
+                                <h3 class="text-3xl font-extrabold text-slate-800 mt-2" id="pendingUsers">--</h3>
+                            </div>
+                            <div
+                                class="w-12 h-12 bg-orange-50 rounded-xl flex items-center justify-center text-orange-600 shadow-sm border border-orange-100">
+                                <i class="fas fa-clock text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="h-6"></div>
+                    </div>
+
+                    <!-- Action Card -->
+                    <div
+                        class="bg-iocl-orange p-6 rounded-2xl text-iocl-blue shadow-lg flex flex-col justify-between transform hover:-translate-y-1 transition-transform">
+                        <div>
+                            <h3 class="font-bold text-xl mb-2">Quick Action</h3>
+                            <p class="text-white text-sm leading-relaxed text-opacity-90 font-medium">Register a new
+                                employee
+                                for face recognition access.</p>
+                        </div>
+                        <a href="register.html"
+                            class="mt-4 w-full bg-white text-iocl-blue hover:bg-blue-50 text-base font-bold py-3 px-6 rounded-xl flex items-center justify-center gap-2 transition-colors shadow-md">
+                            <i class="fas fa-plus"></i> <span class="tracking-wide">Register New</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Main Content Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 h-full">
+
+                    <!-- Table Section (Attendance) - Takes 2/3 width -->
+                    <div
+                        class="lg:col-span-2 bg-white border border-slate-200 rounded-3xl shadow-md flex flex-col h-[800px]">
+                        <div
+                            class="px-10 py-8 border-b border-slate-100 flex justify-between items-center bg-gray-50/30 rounded-t-3xl">
+                            <div class="flex items-center gap-5">
+                                <h3 class="text-2xl font-bold text-slate-800">Attendance Logs</h3>
+                                <span
+                                    class="px-4 py-1.5 rounded-lg bg-blue-100 text-blue-700 text-base font-bold shadow-sm">Live
+                                    Feed</span>
+                            </div>
+                            <button
+                                class="text-lg text-iocl-blue hover:text-blue-700 hover:underline font-semibold flex items-center gap-2">
+                                <i class="fas fa-download"></i> Export CSV
+                            </button>
+                        </div>
+
+                        <div class="overflow-auto flex-1">
+                            <table class="w-full text-left border-collapse">
+                                <thead class="bg-slate-50 sticky top-0 z-10 shadow-sm">
+                                    <tr>
+                                        <th
+                                            class="px-6 py-4 text-xs font-bold text-slate-600 uppercase tracking-wider border-b border-slate-200">
+                                            User Details</th>
+                                        <th
+                                            class="px-6 py-4 text-xs font-bold text-slate-600 uppercase tracking-wider border-b border-slate-200">
+                                            Date</th>
+                                        <th
+                                            class="px-6 py-4 text-xs font-bold text-slate-600 uppercase tracking-wider border-b border-slate-200">
+                                            Time</th>
+                                        <th
+                                            class="px-6 py-4 text-xs font-bold text-slate-600 uppercase tracking-wider border-b border-slate-200">
+                                            Location</th>
+                                        <th
+                                            class="px-6 py-4 text-xs font-bold text-slate-600 uppercase tracking-wider border-b border-slate-200">
+                                            Method</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="attendanceTableBody" class="divide-y divide-slate-100 bg-white">
+                                    <!-- JS Content -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Directory Section (Users) - Takes 1/3 width -->
+                    <div class="bg-white border border-slate-200 rounded-3xl shadow-md flex flex-col h-[800px]">
+                        <div
+                            class="px-10 py-8 border-b border-slate-100 flex flex-col gap-6 bg-gray-50/30 rounded-t-3xl">
+                            <div class="flex justify-between items-center">
+                                <h3 class="text-2xl font-bold text-slate-800">Directory</h3>
+                                <a href="register.html"
+                                    class="text-base bg-slate-800 text-white px-5 py-3 rounded-xl hover:bg-slate-700 transition font-medium shadow-md">Add
+                                    New</a>
+                            </div>
+                        </div>
+
+                        <div class="overflow-auto flex-1">
+                            <table class="w-full text-left">
+                                <thead class="bg-slate-50 sticky top-0 z-10 shadow-sm">
+                                    <tr>
+                                        <th
+                                            class="px-8 py-5 text-lg font-bold text-slate-600 uppercase tracking-wider border-b border-slate-200">
+                                            Employee</th>
+                                        <th
+                                            class="px-8 py-5 text-lg font-bold text-slate-600 uppercase tracking-wider border-b border-slate-200 text-right">
+                                            Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="usersTableBody" class="divide-y divide-slate-100 bg-white">
+                                    <!-- JS Content -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="p-8 border-t border-slate-100 bg-gray-50 rounded-b-3xl text-center">
+                            <a href="#"
+                                class="text-base text-slate-500 hover:text-iocl-blue font-semibold transition-colors">View
+                                All Personnel</a>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+
+    <script type="module">
+        import { protectRoute } from './js/guards/roleGuard.js';
+        import { logout } from './js/auth/auth.js';
+        import { authState } from './js/state/authState.js';
+        import { apiService } from './js/services/api.js';
+
+        // Guard
+        protectRoute();
+
+        // UI Setup
+        document.getElementById('userEmail').textContent = authState.currentUser?.email || 'Admin';
+        document.getElementById('logoutBtn').addEventListener('click', logout);
+
+        let allUsers = [];
+
+        // Fetch Users
+        async function loadUsers() {
+            try {
+                allUsers = await apiService.get('/admin/users');
+                document.getElementById('totalUsers').textContent = allUsers.length;
+                renderUsers(allUsers);
+            } catch (error) {
+                console.error("Failed to load users", error);
+            }
+        }
+
+        // Render Users (Sidebar Directory Style)
+        function renderUsers(users) {
+            const tbody = document.getElementById('usersTableBody');
+            tbody.innerHTML = '';
+
+            if (users.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="2" class="px-6 py-8 text-center text-sm text-slate-400">No matching records</td></tr>';
+                return;
+            }
+
+            users.forEach(user => {
+                const initials = user.name ? user.name.substring(0, 2).toUpperCase() : 'NA';
+                const row = `
+                    <tr class="hover:bg-blue-50/50 transition-colors cursor-pointer group">
+                        <td class="px-6 py-4 border-b border-slate-50">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-sm font-bold text-slate-600 group-hover:bg-white group-hover:text-iocl-blue transition-colors shadow-sm outline outline-1 outline-slate-200">${initials}</div>
+                                <div>
+                                    <div class="text-sm font-semibold text-slate-800 group-hover:text-iocl-blue transition-colors">${user.name || 'Unknown'}</div>
+                                    <div class="text-xs text-slate-500 font-mono mt-0.5">${user.emp_id || 'N/A'}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 text-right border-b border-slate-50">
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest ${user.disabled ? 'bg-red-50 text-red-600 border border-red-100' : 'bg-green-50 text-green-600 border border-green-100'}">
+                                ${user.disabled ? 'Inactive' : 'Active'}
+                            </span>
+                        </td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        // Search Listener
+        document.getElementById('userSearch').addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            const filtered = allUsers.filter(user =>
+                (user.name && user.name.toLowerCase().includes(term)) ||
+                (user.emp_id && user.emp_id.toLowerCase().includes(term)) ||
+                (user.email && user.email.toLowerCase().includes(term))
+            );
+            renderUsers(filtered);
+        });
+
+        // Fetch Attendance
+        async function loadAttendance() {
+            const end = new Date();
+            const start = new Date();
+            start.setDate(end.getDate() - 7);
+
+            const startDateStr = start.toISOString().split('T')[0];
+            const endDateStr = end.toISOString().split('T')[0];
+
+            try {
+                const logs = await apiService.get(`/admin/attendance?start_date=${startDateStr}&end_date=${endDateStr}`);
+
+                // --- Calulate Stats ---
+                const todayStr = new Date().toISOString().split('T')[0];
+                const presentSet = new Set();
+
+                logs.forEach(log => {
+                    if (log.date === todayStr) {
+                        presentSet.add(log.user_id || log.emp_id || log.name); // Prefer unique ID
+                    }
+                });
+
+                const presentCount = presentSet.size;
+                const totalCount = allUsers.length; // allUsers populated by loadUsers()
+                const pendingCount = Math.max(0, totalCount - presentCount);
+
+                document.getElementById('presentToday').textContent = presentCount;
+                document.getElementById('pendingUsers').textContent = pendingCount;
+                // ----------------------
+
+                const tbody = document.getElementById('attendanceTableBody');
+                tbody.innerHTML = '';
+
+                if (logs.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" class="px-10 py-12 text-center text-xl text-slate-500 italic">No attendance records found for this period.</td></tr>';
+                    return;
+                }
+
+                logs.forEach(log => {
+                    // Format Location
+                    const loc = (log.latitude && log.longitude)
+                        ? `${log.latitude.toFixed(4)}, ${log.longitude.toFixed(4)}`
+                        : 'Unknown';
+
+                    const row = `
+                        <tr class="hover:bg-slate-50 transition-colors">
+                            <td class="px-6 py-4 whitespace-nowrap border-b border-slate-100">
+                                <div class="flex items-center">
+                                    <div class="text-sm font-semibold text-slate-900">${log.name || 'Unknown'}</div>
+                                    <div class="ml-3 text-xs text-slate-500 font-mono bg-slate-100 px-2 py-1 rounded">(${log.emp_id || 'N/A'})</div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600 border-b border-slate-100 font-medium">${log.date}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600 font-mono border-b border-slate-100">${log.time || new Date(log.timestamp).toLocaleTimeString()}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500 border-b border-slate-100">
+                                <div class="flex items-center gap-2">
+                                    <i class="fas fa-map-marker-alt text-xs text-slate-400"></i> 
+                                    <span class="font-medium">${loc}</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500 border-b border-slate-100">
+                                <span class="text-xs bg-blue-50 text-blue-700 px-3 py-1 rounded-lg border border-blue-100 font-semibold shadow-sm">Biometric</span>
+                            </td>
+                        </tr>
+                    `;
+                    tbody.innerHTML += row;
+                });
+            } catch (error) {
+                console.error("Failed to load attendance", error);
+            }
+        }
+
+        // Initialize (Sequential to ensure total users is known for pending calc)
+        if (authState.isAuthenticated()) {
+            (async () => {
+                await loadUsers();
+                await loadAttendance();
+            })();
+        }
+    </script>
+</body>
+
+</html>

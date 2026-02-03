@@ -1,0 +1,148 @@
+/* Custom styles to augment Tailwind */
+:root {
+    --iocl-blue: #003399;
+    /* Deep Navy */
+    --iocl-orange: #F47920;
+    /* Saffron Orange */
+    --iocl-gray: #f8f9fa;
+}
+
+body {
+    background: linear-gradient(135deg, #f0f2f5 0%, #e2e8f0 100%);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: #1a202c;
+    min-height: 100vh;
+    font-size: 16px;
+    /* Increased Base Size */
+}
+
+/* Constrained "Laptop" Container */
+/* Logic changed per user request: "make the website fullscreen" */
+.app-container {
+    width: 100vw;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    background-color: white;
+    /* max-width is removed to allow full screen usage */
+    box-shadow: none;
+    /* No shadow needed if it fills screen */
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Glassmorphism Utilities */
+.glass {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.glass-dark {
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* IOCL Branding Utilities */
+.text-iocl-blue {
+    color: var(--iocl-blue);
+}
+
+.bg-iocl-blue {
+    background-color: var(--iocl-blue);
+}
+
+.text-iocl-orange {
+    color: var(--iocl-orange);
+}
+
+.bg-iocl-orange {
+    background-color: var(--iocl-orange);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--iocl-blue) 0%, #0044cc 100%);
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    box-shadow: 0 4px 15px rgba(0, 51, 153, 0.3);
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background: white;
+    border: 2px solid var(--iocl-blue);
+    color: var(--iocl-blue);
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background: #f0f7ff;
+}
+
+/* Loaders */
+.loader {
+    border: 3px solid #f3f3f3;
+    border-radius: 50%;
+    border-top: 3px solid var(--iocl-orange);
+    width: 20px;
+    height: 20px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Smooth Fade In */
+.fade-in {
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Abstract Blob Animation */
+@keyframes blob {
+    0% {
+        transform: translate(0px, 0px) scale(1);
+    }
+
+    33% {
+        transform: translate(30px, -50px) scale(1.1);
+    }
+
+    66% {
+        transform: translate(-20px, 20px) scale(0.9);
+    }
+
+    100% {
+        transform: translate(0px, 0px) scale(1);
+    }
+}
+
+.animate-blob {
+    animation: blob 7s infinite;
+}
+
+.animation-delay-2000 {
+    animation-delay: 2s;
+}
